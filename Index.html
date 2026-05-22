@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Mirror Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #ff3b1f;
+      --black: #111;
+      --white: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow Condensed', sans-serif;
+      background: #fff;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+
+    /* HAMBURGER (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-bottom: 3px solid var(--black);
+      padding: 1rem 2rem;
+      gap: 1rem;
+    }
+    .mobile-menu a {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* HERO */
+    .hero {
+      background: var(--red);
+      padding: 3rem 2rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      min-height: 90vh;
+    }
+    .hero-img {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img svg { width: 100%; height: 100%; padding: 2rem; }
+    .hero-text h1 {
+      font-weight: 900;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.85;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+    .hero-sub {
+      background: var(--white);
+      margin-top: 1.5rem;
+      padding: 0.8rem 1rem;
+    }
+    .hero-sub p {
+      font-weight: 900;
+      font-size: clamp(0.7rem, 2vw, 1rem);
+      text-transform: uppercase;
+      color: var(--black);
+      letter-spacing: 1px;
+    }
+
+    /* SECTIONS */
+    .sec { padding: 4rem 2rem; }
+    .sec-red { background: var(--red); }
+    .sec-white { background: var(--white); }
+    .sec-black { background: var(--black); }
+
+    .big-title {
+      font-weight: 900;
+      font-size: clamp(2.8rem, 9vw, 7rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      color: var(--black);
+    }
+    .big-title-white { color: var(--white); }
+    .big-title-red { color: var(--red); }
+
+    .body-text {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      line-height: 1.7;
+      text-transform: uppercase;
+      max-width: 750px;
+    }
+
+    /* FUNCIONALIDADES */
+    .func-list { margin: 2rem 0; }
+    .func-item {
+      border-top: 2.5px solid var(--black);
+      padding: 1.2rem 0;
+      font-weight: 900;
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .func-item:last-child { border-bottom: 2.5px solid var(--black); }
+
+    /* QUOTE */
+    .quote-sec {
+      background: var(--black);
+      padding: 5rem 2rem;
+    }
+    .quote-sec p {
+      font-weight: 900;
+      font-size: clamp(2.5rem, 8vw, 6.5rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* VISION */
+    .vision-body {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      line-height: 1.7;
+      text-transform: uppercase;
+      max-width: 650px;
+    }
+
+    /* MOTIVACION */
+    .mot-title {
+      font-weight: 900;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      text-transform: uppercase;
+      color: var(--red);
+      line-height: 0.88;
+      margin-bottom: 2rem;
+    }
+
+    /* EQUIPO */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0;
+      border: 2.5px solid var(--black);
+    }
+    .team-item {
+      padding: 1.5rem 1.2rem;
+      border: 1px solid var(--black);
+    }
+    .team-role {
+      font-weight: 900;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--red);
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .team-name {
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    /* CIERRE */
+    .close-sec {
+      background: var(--red);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .close-sec h2 {
+      font-weight: 900;
+      font-size: clamp(3rem, 10vw, 7rem);
+      text-transform: uppercase;
+      color: var(--black);
+      line-height: 0.88;
+      margin-bottom: 1.5rem;
+    }
+    .close-sec p {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--black);
+      letter-spacing: 2px;
+    }
+
+    footer {
+      background: var(--black);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 700px) {
+      nav { padding: 0.9rem 1.2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 2rem 1.2rem 1.5rem;
+        gap: 1.5rem;
+      }
+      .hero-img { max-height: 240px; }
+
+      .sec { padding: 2.5rem 1.2rem; }
+
+      .quote-sec { padding: 3rem 1.2rem; }
+
+      .close-sec { padding: 3rem 1.2rem; }
+
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">S.M.S</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#vision">Visión</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio" onclick="closeMenu()">Inicio</a>
+    <a href="#problema" onclick="closeMenu()">Problema</a>
+    <a href="#funciones" onclick="closeMenu()">Funciones</a>
+    <a href="#vision" onclick="closeMenu()">Visión</a>
+    <a href="#equipo" onclick="closeMenu()">Equipo</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-img">
+      <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="30" r="14" fill="none" stroke="#111" stroke-width="2.5"/>
+        <line x1="70" y1="44" x2="70" y2="95" stroke="#111" stroke-width="2.5"/>
+        <line x1="70" y1="58" x2="50" y2="75" stroke="#111" stroke-width="2.5"/>
+        <line x1="70" y1="58" x2="90" y2="75" stroke="#111" stroke-width="2.5"/>
+        <line x1="70" y1="95" x2="55" y2="130" stroke="#111" stroke-width="2.5"/>
+        <line x1="70" y1="95" x2="85" y2="130" stroke="#111" stroke-width="2.5"/>
+        <rect x="100" y="10" width="65" height="120" rx="3" fill="none" stroke="#111" stroke-width="2.5"/>
+        <circle cx="132" cy="32" r="11" fill="none" stroke="#111" stroke-width="2"/>
+        <line x1="132" y1="43" x2="132" y2="85" stroke="#111" stroke-width="2"/>
+        <line x1="115" y1="55" x2="132" y2="60" stroke="#111" stroke-width="2"/>
+        <line x1="149" y1="55" x2="132" y2="60" stroke="#111" stroke-width="2"/>
+        <line x1="132" y1="85" x2="120" y2="120" stroke="#111" stroke-width="2"/>
+        <line x1="132" y1="85" x2="144" y2="120" stroke="#111" stroke-width="2"/>
+        <path d="M130 44 L132 65 L134 44" fill="#111"/>
+        <path d="M122 20 Q122 10 132 10 Q142 10 142 20 L140 28 L124 28 Z" fill="none" stroke="#111" stroke-width="2"/>
+        <line x1="132" y1="28" x2="132" y2="34" stroke="#111" stroke-width="2"/>
+        <line x1="126" y1="34" x2="138" y2="34" stroke="#111" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <h1>SMART<br>MIRROR<br>STYLE</h1>
+      <div class="hero-sub">
+        <p>Un asesor de imagen personal con inteligencia artificial</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="sec sec-red" id="problema">
+    <div class="big-title">EL PROBLEMA<br>Y LA<br>OPORTUNIDAD</div>
+    <p class="body-text">
+      Un problema habitual que tenemos por igual es esa sensación de "¿Qué me pondré hoy?" Esto es algo que enfrentamos diariamente al tratar de elegir un outfit adecuado según la ocasión o bien nuestro estilo personal. Tenemos la oportunidad de darte soluciones rápidas, personalizadas y accesibles que te ayuden a vestirte mejor sin complicaciones.
+      <br><br>
+      Con Smart Mirror Style ofrecemos una solución tecnológica que combina inteligencia artificial con profundidad en conocimientos de moda para simplificar la elección diaria de outfits.
+    </p>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section class="sec sec-red" id="funciones">
+    <div class="big-title">ENTRE LAS<br>FUNCIONALIDADES</div>
+    <div class="func-list">
+      <div class="func-item">Escaneo de ropa y combinaciones virtuales para probar outfits</div>
+      <div class="func-item">Recomendaciones personalizadas de accesorios, colores y estilo</div>
+      <div class="func-item">Organización inteligente del guardarropa digital</div>
+    </div>
+    <br>
+    <p class="body-text">
+      Smart Mirror Style combina inteligencia artificial con tu guardarropa para transformar tu experiencia de vestirte cada día. Nuestra app escanea tu ropa, crea combinaciones virtuales y te permite probar outfits sin cambiarte físicamente.
+    </p>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-sec">
+    <p>"LA FORMA EN<br>QUE VESTIMOS<br>ES EL REFLEJO<br>DE NUESTRA<br>PERSONALIDAD"</p>
+  </section>
+
+  <!-- VISION -->
+  <section class="sec sec-red" id="vision">
+    <div class="big-title">NUESTRA<br>VISIÓN</div>
+    <p class="vision-body">
+      Llegando a esta pregunta, ¿cuáles son nuestras intenciones? Queremos revolucionar en la búsqueda de darte una nueva apariencia o mejorarla complaciendo tus gustos y visiones estéticas.
+      <br><br>
+      La ropa es una de las principales formas en las cuales nos expresamos.
+    </p>
+  </section>
+
+  <!-- MOTIVACION -->
+  <section class="sec sec-white">
+    <div class="mot-title">MOTIVACIÓN</div>
+    <p class="body-text">
+      Esa necesidad humana que todos tenemos de darnos a conocer y descubrir nuevas experiencias es uno de nuestros objetivos. Brindándote un sin fin de nuevas formas para expresar tu personalidad y explorar tu creatividad con nuestras recomendaciones.
+    </p>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="sec sec-white" id="equipo">
+    <div class="big-title">NUESTRO<br>EQUIPO</div>
+    <div class="team-grid">
+      <div class="team-item">
+        <p class="team-role">Líder</p>
+        <p class="team-name">Víctor Enmanuel Ventura Paniagua</p>
+      </div>
+      <div class="team-item">
+        <p class="team-role">Analista Creativo</p>
+        <p class="team-name">Luís Enrique Carranza Hernández</p>
+      </div>
+      <div class="team-item">
+        <p class="team-role">Analista Creativo</p>
+        <p class="team-name">Manuel Heriberto Romero Rodríguez</p>
+      </div>
+      <div class="team-item">
+        <p class="team-role">Secretaria</p>
+        <p class="team-name">Andrea Nicole Cortez Guzmán</p>
+      </div>
+      <div class="team-item">
+        <p class="team-role">Presentadora</p>
+        <p class="team-name">Natalia Soribel Vásquez Bermúdez</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="close-sec">
+    <h2>VÍSTETE CON<br>AUTENTICIDAD<br>Y CONFIANZA</h2>
+    <p>Gracias por su atención — Smart Mirror Style</p>
+  </section>
+
+  <footer>© 2025 Smart Mirror Style — Todos los derechos reservados</footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
